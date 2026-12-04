@@ -27,7 +27,7 @@
     --shadow-lg:0 2px 4px rgba(22,32,43,.04),0 24px 60px -20px rgba(22,32,43,.25);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
   body{font-family:"Manrope",system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.7;font-size:16.5px;-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
@@ -58,18 +58,11 @@
   /* ---------- Header ---------- */
   header.nav{position:sticky;top:0;z-index:50;background:rgba(247,245,241,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:.3s}
   header.nav.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(22,32,43,.35)}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:90px}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
   .logo{display:flex;align-items:center;gap:12px}
-  .logo-h{gap:14px}
-  .logo-h .mark{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,#eaf6fc,#d3ecf8);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(26,163,220,.18),0 8px 20px -10px rgba(21,146,201,.55);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-  .logo-h:hover .mark{transform:rotate(-8deg) scale(1.05)}
-  .brand-icon{width:42px;height:40px}
-  .wordmark b{display:block;font-size:25px;line-height:1;color:var(--ink);font-weight:400;letter-spacing:.01em}
-  .wordmark b strong{font-weight:800}
-  .wordmark small{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
-  .wordmark small::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--accent)}  .brand{height:58px;width:calc(58px * 300 / 176);color:var(--ink)}
+  .brand{height:58px;width:calc(58px * 300 / 176);color:var(--ink)}
   .logo-foot{background:#fff;border-radius:16px;padding:14px 18px;display:inline-flex}
-  .logo-foot .brand{height:84px;width:calc(84px * 300 / 176)}
+  .logo-foot .brand{height:64px;width:calc(64px * 300 / 176)}
   .logo-mark{width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
   .logo-mark::after{content:"";position:absolute;inset:auto -10px -14px auto;width:34px;height:34px;border-radius:50%;background:var(--accent);opacity:.9}
   .logo-mark span{position:relative;z-index:1;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.04em}
@@ -250,7 +243,7 @@
   }
   @media (max-width:880px){
     .burger{display:flex}
-    .menu{position:fixed;inset:136px 16px auto 16px;flex-direction:column;align-items:stretch;background:#fff;border-radius:20px;padding:14px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transform:translateY(-10px);transition:.25s}
+    .menu{position:fixed;inset:120px 16px auto 16px;flex-direction:column;align-items:stretch;background:#fff;border-radius:20px;padding:14px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transform:translateY(-10px);transition:.25s}
     .open .menu{opacity:1;pointer-events:auto;transform:none}
     .menu a{padding:14px 16px}
     .menu .btn{margin:8px 0 0;justify-content:center}
@@ -267,7 +260,6 @@
     .f-grid{grid-template-columns:1fr}
     .topbar .left a:nth-child(2){display:none}
     .float-card{display:none}
-    .logo-h .mark{width:50px;height:50px}.brand-icon{width:36px;height:34px}.wordmark b{font-size:21px}.wordmark small{letter-spacing:.12em;font-size:10px}.wordmark small::before{display:none}
   }
 </style>
 </head>
@@ -289,18 +281,6 @@
     <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
     <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7A11.8 11.8 0 0 0 23.8 12c0-3.2-1.2-6.1-3.4-8.4z"/></symbol>
-    <symbol id="logo-icon" viewBox="104 3 94 88">
-      <g stroke="#fff" stroke-width="3.5">
-        <circle cx="151" cy="30" r="24" fill="#1aa3dc"/>
-        <circle cx="131" cy="64" r="24" fill="#1aa3dc"/>
-        <circle cx="171" cy="64" r="24" fill="#1aa3dc"/>
-      </g>
-      <g fill="#fff">
-        <ellipse cx="147" cy="24" rx="13" ry="10"/>
-        <ellipse cx="127" cy="58" rx="13" ry="10"/>
-        <ellipse cx="167" cy="58" rx="13" ry="10"/>
-      </g>
-    </symbol>
     <symbol id="logo" viewBox="0 0 300 176">
       <text x="84" y="78" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="500" font-size="46" fill="#1aa3dc">K</text>
       <text x="218" y="78" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="500" font-size="46" fill="#1aa3dc">B</text>
@@ -333,7 +313,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#" class="logo logo-h" aria-label="Kerem Boru Ana Sayfa"><span class="mark"><svg class="brand-icon" aria-hidden="true"><use href="#logo-icon"/></svg></span><span class="wordmark"><b><strong>KEREM</strong> BORU</b><small>Demir · Çelik · Boru</small></span></a>
+    <a href="#" class="logo" aria-label="Kerem Boru Ana Sayfa"><svg class="brand" role="img"><title>Kerem Boru</title><use href="#logo"/></svg></a>
     <ul class="menu" id="menu">
       <li><a href="#hakkimizda">Kurumsal</a></li>
       <li><a href="#urunler">Ürünlerimiz</a></li>
