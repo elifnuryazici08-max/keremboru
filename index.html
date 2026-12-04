@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kerem Boru A.Ş. | Demir-Çelik, Boru ve Profil Tedariği · Kocaeli</title>
+<meta name="description" content="Kerem Boru A.Ş. — Kocaeli Başiskele'de kutu profil, NPU-NPI, IPE-HEA-HEB profiller, sanayi ve galvaniz borular, saclar, köşebent ve lama tedariği. Tüm ürünler sertifikalıdır.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16202b;          /* koyu grafit-lacivert */
+    --ink-2:#1e2a37;
+    --ink-3:#2a3846;
+    --text:#2b3440;
+    --muted:#667180;
+    --line:#e4e1da;
+    --bg:#f7f5f1;           /* sıcak, göz yormayan kırık beyaz */
+    --card:#ffffff;
+    --accent:#c8772e;       /* bakır */
+    --accent-2:#e0995a;
+    --accent-soft:#f6e9dc;
+    --steel:#8a97a5;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(22,32,43,.04),0 10px 30px -12px rgba(22,32,43,.12);
+    --shadow-lg:0 2px 4px rgba(22,32,43,.04),0 24px 60px -20px rgba(22,32,43,.25);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:"Manrope",system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.7;font-size:16.5px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+  .eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+  h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em}
+  h2{font-size:clamp(30px,3.6vw,46px);font-weight:800;margin:14px 0 18px}
+  h2 em,h1 em{font-family:"Fraunces",serif;font-style:italic;font-weight:500;color:var(--accent)}
+  .lead{font-size:18px;color:var(--muted);max-width:640px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;transition:.25s ease;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+  .btn svg{width:18px;height:18px;transition:transform .25s}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 24px -10px rgba(200,119,46,.7)}
+  .btn-primary:hover{background:#b5682a;transform:translateY(-2px)}
+  .btn-ghost{border-color:rgba(255,255,255,.28);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5)}
+  section{padding:clamp(80px,10vw,130px) 0}
+
+  /* ---------- Topbar ---------- */
+  .topbar{background:var(--ink);color:#b9c3cd;font-size:13.5px}
+  .topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:42px;gap:20px}
+  .topbar a{display:inline-flex;align-items:center;gap:7px;transition:color .2s}
+  .topbar a:hover{color:#fff}
+  .topbar svg{width:14px;height:14px;color:var(--accent-2)}
+  .topbar .left,.topbar .right{display:flex;gap:26px;align-items:center}
+
+  /* ---------- Header ---------- */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(247,245,241,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:.3s}
+  header.nav.scrolled{border-color:var(--line);box-shadow:0 6px 24px -18px rgba(22,32,43,.35)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-mark{width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
+  .logo-mark::after{content:"";position:absolute;inset:auto -10px -14px auto;width:34px;height:34px;border-radius:50%;background:var(--accent);opacity:.9}
+  .logo-mark span{position:relative;z-index:1;color:#fff;font-weight:800;font-size:17px;letter-spacing:-.04em}
+  .logo-text b{display:block;font-size:19px;color:var(--ink);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+  .logo-text small{font-size:11.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .menu{display:flex;gap:4px;list-style:none;align-items:center}
+  .menu a{padding:10px 16px;border-radius:999px;font-weight:600;font-size:15px;color:var(--ink-3);transition:.2s}
+  .menu a:hover{background:#ece8e0;color:var(--ink)}
+  .menu .btn{padding:12px 22px;margin-left:10px;color:#fff}
+  .menu .btn:hover{background:#b5682a}
+  .lang{font-size:13px;font-weight:700;color:var(--muted);margin-left:6px}
+  .lang b{color:var(--ink)}
+  .burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center}
+  .burger span{display:block;width:20px;height:2px;background:var(--ink);position:relative;transition:.3s}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);transition:.3s}
+  .burger span::before{top:-6px}.burger span::after{top:6px}
+  .open .burger span{background:transparent}
+  .open .burger span::before{top:0;transform:rotate(45deg)}
+  .open .burger span::after{top:0;transform:rotate(-45deg)}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;background:var(--ink);color:#d4dbe2;overflow:hidden;padding:clamp(90px,11vw,150px) 0 0}
+  .hero-bg{position:absolute;inset:0;background:url("https://keremboru.com.tr/Galeri/Pictures-24.09.2019a4790d766c72443fa7a168db1434467c.jpg") center/cover no-repeat;opacity:.18;filter:grayscale(.4)}
+  .hero::before{content:"";position:absolute;inset:0;background:
+     radial-gradient(800px 500px at 85% 10%,rgba(200,119,46,.22),transparent 60%),
+     radial-gradient(700px 500px at 0% 100%,rgba(138,151,165,.18),transparent 60%),
+     linear-gradient(180deg,rgba(22,32,43,.55),rgba(22,32,43,.95));z-index:1}
+  .hero-grid{position:absolute;inset:0;z-index:1;opacity:.07;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 30%,#000 10%,transparent 70%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);font-size:13.5px;font-weight:600;color:#e6ebf0}
+  .badge i{font-style:normal;background:var(--accent);color:#fff;border-radius:999px;padding:3px 10px;font-size:12px}
+  .hero h1{color:#fff;font-size:clamp(40px,5.6vw,72px);font-weight:800;margin:26px 0 24px;letter-spacing:-.035em}
+  .hero h1 em{color:var(--accent-2)}
+  .hero p.lead{color:#aeb9c4;font-size:19px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:38px}
+  .hero-visual{position:relative;aspect-ratio:1/1;max-width:460px;justify-self:end;width:100%}
+  .hero-visual svg{width:100%;height:100%}
+  .float-card{position:absolute;background:rgba(255,255,255,.96);color:var(--ink);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;animation:bob 6s ease-in-out infinite}
+  .float-card small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+  .float-card .ic{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .float-card .ic svg{width:20px;height:20px}
+  .fc1{left:-20px;bottom:18%}
+  .fc2{right:-10px;top:8%;animation-delay:-3s}
+  @keyframes bob{50%{transform:translateY(-10px)}}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(70px,9vw,110px);border-top:1px solid rgba(255,255,255,.1)}
+  .stat{padding:34px 28px;border-right:1px solid rgba(255,255,255,.1)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:clamp(28px,3vw,38px);color:#fff;font-weight:800;letter-spacing:-.03em}
+  .stat b span{color:var(--accent-2)}
+  .stat small{font-size:14px;color:#94a1ae}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+  .about-media{position:relative}
+  .about-media .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/4.4;background:linear-gradient(135deg,#2a3846,#16202b);box-shadow:var(--shadow-lg)}
+  .about-media .ph img{width:100%;height:100%;object-fit:cover}
+  .about-media .tag{position:absolute;right:-24px;bottom:40px;background:var(--card);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow-lg);max-width:240px}
+  .about-media .tag b{display:block;font-size:34px;color:var(--accent);font-weight:800;letter-spacing:-.03em;line-height:1}
+  .about-media .tag span{font-size:14px;color:var(--muted);font-weight:600}
+  .about p{margin-bottom:18px;color:#4a5462}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin:28px 0 34px;list-style:none}
+  .checks li{display:flex;gap:10px;align-items:flex-start;font-weight:600;color:var(--ink-3);font-size:15px}
+  .checks svg{flex:none;width:20px;height:20px;color:var(--accent);margin-top:3px}
+
+  /* ---------- Features ---------- */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:clamp(60px,8vw,100px)}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;transition:.3s}
+  .feature:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+  .feature .ic{width:56px;height:56px;border-radius:16px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin-bottom:22px}
+  .feature .ic svg{width:28px;height:28px}
+  .feature h3{font-size:20px;margin-bottom:8px}
+  .feature p{color:var(--muted);font-size:15.5px}
+
+  /* ---------- Products ---------- */
+  .products{background:#fff;border-block:1px solid var(--line)}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+  .sec-head .lead{max-width:460px}
+  .p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .p-card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:30px;overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+  .p-card:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .p-card:hover h3{color:#fff}
+  .p-card:hover p,.p-card:hover .num{color:#9eabb8}
+  .p-card:hover .shape{background:rgba(255,255,255,.06)}
+  .p-card:hover .shape svg{color:var(--accent-2)}
+  .p-card:hover .more{color:var(--accent-2)}
+  .p-card .num{position:absolute;top:26px;right:28px;font-size:13px;font-weight:700;color:#a4acb6;letter-spacing:.1em;transition:.35s}
+  .shape{width:96px;height:96px;border-radius:20px;background:#fff;display:grid;place-items:center;margin-bottom:26px;transition:.35s;border:1px solid var(--line)}
+  .p-card:hover .shape{border-color:transparent}
+  .shape svg{width:54px;height:54px;color:var(--ink-3);transition:.35s}
+  .p-card h3{font-size:21px;margin-bottom:8px;transition:.35s}
+  .p-card p{color:var(--muted);font-size:15px;transition:.35s;flex:1}
+  .more{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--accent);transition:.35s}
+  .more svg{width:16px;height:16px;transition:transform .25s}
+  .p-card:hover .more svg{transform:translateX(4px)}
+  .range{margin-top:56px;padding:34px;border-radius:22px;background:var(--bg);border:1px dashed #d5d0c6}
+  .range h4{font-size:15px;color:var(--ink);margin-bottom:16px;display:flex;gap:10px;align-items:center}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+  .chip{padding:9px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--ink-3);transition:.2s}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- Vision / Mission ---------- */
+  .vm{background:var(--ink);color:#c3ccd5;position:relative;overflow:hidden}
+  .vm::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;right:-250px;top:-300px;background:radial-gradient(circle,rgba(200,119,46,.18),transparent 65%)}
+  .vm h2{color:#fff}
+  .vm .wrap{position:relative}
+  .vm-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px}
+  .vm-card{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:24px;padding:clamp(30px,4vw,48px);transition:.3s}
+  .vm-card:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
+  .vm-card .k{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-2);margin-bottom:22px}
+  .vm-card .k svg{width:22px;height:22px}
+  .vm-card blockquote{font-family:"Fraunces",serif;font-size:clamp(24px,2.4vw,32px);color:#fff;line-height:1.3;font-weight:500}
+  .vm-card ul{list-style:none;display:grid;gap:16px}
+  .vm-card li{display:flex;gap:14px;font-size:18px;color:#e5eaef;line-height:1.5}
+  .vm-card li b{flex:none;width:30px;height:30px;border-radius:50%;background:rgba(200,119,46,.18);color:var(--accent-2);display:grid;place-items:center;font-size:13px}
+
+  /* ---------- Quality band ---------- */
+  .quality{padding:0;margin-top:clamp(-60px,-6vw,-40px);position:relative;z-index:3}
+  .q-box{background:linear-gradient(120deg,var(--accent),#a95d1f);border-radius:28px;padding:clamp(34px,5vw,56px);display:flex;gap:30px;justify-content:space-between;align-items:center;color:#fff;box-shadow:0 30px 60px -30px rgba(169,93,31,.7);flex-wrap:wrap;position:relative;overflow:hidden}
+  .q-box::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border:40px solid rgba(255,255,255,.08);border-radius:50%}
+  .q-box h3{color:#fff;font-size:clamp(24px,2.6vw,34px);max-width:620px}
+  .q-box p{color:#fbe8d6;margin-top:8px}
+  .q-box .btn{background:#fff;color:var(--ink);position:relative;z-index:1}
+  .q-box .btn:hover{transform:translateY(-2px);background:#fff8f1}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:50px}
+  .c-list{display:grid;gap:14px;align-content:start}
+  .c-item{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;transition:.25s}
+  a.c-item:hover{border-color:var(--accent);transform:translateX(4px)}
+  .c-item .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+  .c-item .ic svg{width:22px;height:22px}
+  .c-item small{display:block;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .c-item b{font-size:17px;color:var(--ink);font-weight:700}
+  .map{border-radius:18px;overflow:hidden;border:1px solid var(--line);height:220px;filter:grayscale(.35) contrast(.95)}
+  .map iframe{width:100%;height:100%;border:0}
+  form.c-form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(26px,4vw,42px);box-shadow:var(--shadow)}
+  .c-form h3{font-size:24px;margin-bottom:6px}
+  .c-form > p{color:var(--muted);margin-bottom:26px;font-size:15px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+  .field label{font-size:13.5px;font-weight:700;color:var(--ink-3)}
+  .field input,.field select,.field textarea{font:inherit;font-size:15.5px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);transition:.2s;outline:none}
+  .field textarea{min-height:130px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(200,119,46,.12)}
+  .c-form .btn{width:100%;justify-content:center;margin-top:6px}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink);color:#93a0ad;padding:80px 0 0;font-size:15px}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:60px}
+  footer h5{color:#fff;font-size:15px;margin-bottom:18px;font-weight:700}
+  footer ul{list-style:none;display:grid;gap:10px}
+  footer a:hover{color:#fff}
+  footer .logo-text b{color:#fff}
+  footer .logo-mark{background:#243241}
+  .f-about{margin-top:18px;max-width:320px}
+  .f-bottom{border-top:1px solid rgba(255,255,255,.08);padding:24px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px}
+
+  /* ---------- WhatsApp ---------- */
+  .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);transition:.25s}
+  .wa:hover{transform:scale(1.07)}
+  .wa svg{width:28px;height:28px}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1020px){
+    .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .hero-visual{justify-self:center;max-width:380px}
+    .p-grid{grid-template-columns:1fr 1fr}
+    .f-grid{grid-template-columns:1fr 1fr}
+    .about-media .tag{right:16px}
+  }
+  @media (max-width:880px){
+    .burger{display:flex}
+    .menu{position:fixed;inset:120px 16px auto 16px;flex-direction:column;align-items:stretch;background:#fff;border-radius:20px;padding:14px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transform:translateY(-10px);transition:.25s}
+    .open .menu{opacity:1;pointer-events:auto;transform:none}
+    .menu a{padding:14px 16px}
+    .menu .btn{margin:8px 0 0;justify-content:center}
+    .lang{padding:8px 16px}
+    .topbar .right{display:none}
+  }
+  @media (max-width:680px){
+    body{font-size:16px}
+    .wrap{width:min(1200px,100% - 36px)}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{border-bottom:1px solid rgba(255,255,255,.1);padding:24px 18px}
+    .stat:nth-child(2){border-right:0}
+    .features,.p-grid,.vm-grid,.row,.checks{grid-template-columns:1fr}
+    .f-grid{grid-template-columns:1fr}
+    .topbar .left a:nth-child(2){display:none}
+    .float-card{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-fax" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h14v12H1zM15 9h4l3 3v4h-7z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7A11.8 11.8 0 0 0 23.8 12c0-3.2-1.2-6.1-3.4-8.4z"/></symbol>
+  </defs>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="left">
+      <a href="tel:+902623352940"><svg><use href="#i-phone"/></svg>0 (262) 335 29 40</a>
+      <a href="mailto:info@keremboru.com.tr"><svg><use href="#i-mail"/></svg>info@keremboru.com.tr</a>
+    </div>
+    <div class="right">
+      <span style="display:inline-flex;gap:7px;align-items:center"><svg><use href="#i-pin"/></svg>Başiskele / Kocaeli</span>
+      <a href="https://api.whatsapp.com/send?phone=905550442940" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp Destek</a>
+    </div>
+  </div>
+</div>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Kerem Boru Ana Sayfa">
+      <div class="logo-mark"><span>KB</span></div>
+      <div class="logo-text"><b>Kerem Boru</b><small>Demir · Çelik · Boru</small></div>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#hakkimizda">Kurumsal</a></li>
+      <li><a href="#urunler">Ürünlerimiz</a></li>
+      <li><a href="#vizyon">Vizyon & Misyon</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+      <li class="lang"><b>TR</b> / <a href="https://keremboru.com.tr/eng" style="padding:0;background:none">EN</a></li>
+      <li><a href="#iletisim" class="btn btn-primary">Teklif Al</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menüyü aç"><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="reveal">
+        <span class="badge"><i>Kocaeli</i> Yurt içi & yurt dışı projelere tedarik</span>
+        <h1>Sektöre yeni bir <em>soluk,</em><br>projelerinize sağlam çelik.</h1>
+        <p class="lead">Kerem Boru; profil, boru, sac, köşebent ve lama ürünlerini istediğiniz miktarda ve zamanında projelerinize ulaştırır. Sattığımız tüm ürünler sertifikalıdır.</p>
+        <div class="hero-cta">
+          <a href="#urunler" class="btn btn-primary">Ürünleri İncele <svg><use href="#i-arrow"/></svg></a>
+          <a href="#iletisim" class="btn btn-ghost">İletişim Bilgilerimiz</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <svg viewBox="0 0 400 400" fill="none">
+          <defs>
+            <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5d6b7a"/><stop offset=".5" stop-color="#c9d1d9"/><stop offset="1" stop-color="#4a5664"/>
+            </linearGradient>
+            <linearGradient id="steel2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#3a4756"/><stop offset="1" stop-color="#1e2a37"/>
+            </linearGradient>
+            <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c8772e" stop-opacity=".45"/><stop offset="1" stop-color="#c8772e" stop-opacity="0"/></radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="190" fill="url(#glow)"/>
+          <circle cx="200" cy="200" r="150" stroke="rgba(255,255,255,.08)"/>
+          <circle cx="200" cy="200" r="110" stroke="rgba(255,255,255,.06)"/>
+          <!-- stacked pipes -->
+          <g>
+            <circle cx="150" cy="250" r="56" fill="url(#steel)"/><circle cx="150" cy="250" r="42" fill="url(#steel2)"/><circle cx="150" cy="250" r="42" stroke="#c8772e" stroke-opacity=".5"/>
+            <circle cx="262" cy="250" r="56" fill="url(#steel)"/><circle cx="262" cy="250" r="42" fill="url(#steel2)"/><circle cx="262" cy="250" r="42" stroke="#c8772e" stroke-opacity=".5"/>
+            <circle cx="206" cy="156" r="56" fill="url(#steel)"/><circle cx="206" cy="156" r="42" fill="url(#steel2)"/><circle cx="206" cy="156" r="42" stroke="#c8772e" stroke-opacity=".5"/>
+          </g>
+          <!-- I-beam -->
+          <g transform="translate(286 70)">
+            <rect x="0" y="0" width="64" height="12" rx="2" fill="#e0995a"/>
+            <rect x="26" y="12" width="12" height="52" fill="#c8772e"/>
+            <rect x="0" y="64" width="64" height="12" rx="2" fill="#e0995a"/>
+          </g>
+          <!-- box profile -->
+          <g transform="translate(52 82)">
+            <rect x="0" y="0" width="58" height="58" rx="6" fill="#8a97a5"/>
+            <rect x="9" y="9" width="40" height="40" rx="3" fill="#16202b"/>
+          </g>
+        </svg>
+        <div class="float-card fc1"><div class="ic"><svg><use href="#i-shield"/></svg></div><div>Sertifikalı Ürün<small>Tüm ürün gamında</small></div></div>
+        <div class="float-card fc2"><div class="ic"><svg><use href="#i-truck"/></svg></div><div>Hızlı Sevkiyat<small>Zamanında teslimat</small></div></div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat reveal"><b>6<span>+</span></b><small>Ana ürün grubu</small></div>
+      <div class="stat reveal"><b>Ø323</b><small>Ölçüye kadar sanayi borusu</small></div>
+      <div class="stat reveal"><b>%100</b><small>Sertifikalı ürün</small></div>
+      <div class="stat reveal"><b>TR<span>·</span>INT</b><small>Yurt içi & yurt dışı tedarik</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="hakkimizda" class="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-media reveal">
+        <div class="ph"><img src="https://keremboru.com.tr/Galeri/Gallery-24-09-2019-34adeb22b2784e6893629c8e603e05b0.jpg" alt="Kerem Boru depo ve boru stokları" loading="lazy" onerror="this.remove()"></div>
+        <div class="tag"><b>Başiskele</b><span>Kocaeli'de stok ve sevkiyat merkezi</span></div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Kerem Boru Hakkında</span>
+        <h2>Demir-çelikte <em>güvenilir</em> çözüm ortağınız</h2>
+        <p>Kerem Boru A.Ş., sektöre yeni bir soluk kazandırmak amacıyla Kocaeli Başiskele'de faaliyete başlamıştır. Yurt içi ve yurt dışındaki projelere, ihtiyaç duyulan ürünleri istenen miktarda ve zamanında ulaştırıyoruz.</p>
+        <p>Geniş ürün yelpazemiz, hızlı sevkiyat anlayışımız ve sertifikalı ürünlerimizle iş ortaklarımızın her zaman yanındayız.</p>
+        <ul class="checks">
+          <li><svg><use href="#i-check"/></svg>Tüm ürünler sertifikalı</li>
+          <li><svg><use href="#i-check"/></svg>İstenen miktarda tedarik</li>
+          <li><svg><use href="#i-check"/></svg>Yurt içi & yurt dışı sevkiyat</li>
+          <li><svg><use href="#i-check"/></svg>Uygun fiyat politikası</li>
+        </ul>
+        <a href="#iletisim" class="btn btn-primary">Bizimle Çalışın <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature reveal">
+        <div class="ic"><svg><use href="#i-truck"/></svg></div>
+        <h3>Zamanında Teslimat</h3>
+        <p>Projenizin takvimine uygun planlama ile malzemeleriniz ihtiyaç duyduğunuz anda sahada.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="ic"><svg><use href="#i-chip"/></svg></div>
+        <h3>Akıllı Teknoloji</h3>
+        <p>Stok ve sipariş süreçlerinde modern yöntemlerle hızlı, hatasız ve izlenebilir hizmet.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="ic"><svg><use href="#i-tag"/></svg></div>
+        <h3>Erişilebilir ve Uygun Fiyatlı</h3>
+        <p>Kaliteden ödün vermeden rekabetçi fiyatlar; her ölçekte projeye ulaşılabilir tedarik.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="urunler" class="products">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="reveal">
+        <span class="eyebrow">Ürünlerimiz</span>
+        <h2>Geniş ürün <em>yelpazesi</em></h2>
+      </div>
+      <p class="lead reveal">Yapı, sanayi ve altyapı projelerinizin ihtiyaç duyduğu tüm demir-çelik ürünleri tek noktadan, sertifikalı olarak.</p>
+    </div>
+
+    <div class="p-grid">
+      <a href="https://keremboru.com.tr/Urunlerimiz/Kutu-profil" class="p-card reveal">
+        <span class="num">01</span>
+        <div class="shape"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><rect x="6" y="6" width="36" height="36" rx="4"/><rect x="13" y="13" width="22" height="22" rx="2"/></svg></div>
+        <h3>Kutu Profil</h3>
+        <p>Kare ve dikdörtgen kesitli, farklı et kalınlıklarında kutu profiller.</p>
+        <span class="more">Detayları Gör <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="https://keremboru.com.tr/Urunlerimiz/NPU-NPI-profiller" class="p-card reveal">
+        <span class="num">02</span>
+        <div class="shape"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M34 6H12v36h22v-7H19V13h15z"/></svg></div>
+        <h3>NPU – NPI Profiller</h3>
+        <p>U ve I kesitli standart profiller; çelik konstrüksiyon için ideal.</p>
+        <span class="more">Detayları Gör <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="https://keremboru.com.tr/Urunlerimiz/IPE-HEA-HEB-profiller" class="p-card reveal">
+        <span class="num">03</span>
+        <div class="shape"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M8 6h32v7H27.5v22H40v7H8v-7h12.5V13H8z"/></svg></div>
+        <h3>IPE – HEA – HEB Profiller</h3>
+        <p>Geniş başlıklı ve standart I profiller; ağır yük taşıyan yapılar için.</p>
+        <span class="more">Detayları Gör <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="https://keremboru.com.tr/Urunlerimiz/borular" class="p-card reveal">
+        <span class="num">04</span>
+        <div class="shape"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="11"/></svg></div>
+        <h3>Borular</h3>
+        <p>Ø323'e kadar sanayi boruları, galvaniz ve çelik çekme borular.</p>
+        <span class="more">Detayları Gör <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="https://keremboru.com.tr/Urunlerimiz/Saclar-5" class="p-card reveal">
+        <span class="num">05</span>
+        <div class="shape"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M6 30 24 20l18 10-18 10z"/><path d="M6 24 24 14l18 10" opacity=".55"/><path d="M6 18 24 8l18 10" opacity=".3"/></svg></div>
+        <h3>Saclar</h3>
+        <p>Siyah sac, baklavalı sac ve paslanmaz sac çeşitleri.</p>
+        <span class="more">Detayları Gör <svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a href="https://keremboru.com.tr/Urunlerimiz/Kosebent-ve-lamalar" class="p-card reveal">
+        <span class="num">06</span>
+        <div class="shape"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M8 6h8v26h24v8H8z"/></svg></div>
+        <h3>Köşebent ve Lamalar</h3>
+        <p>Eşit ve farklı kollu köşebentler, çeşitli ölçülerde lamalar.</p>
+        <span class="more">Detayları Gör <svg><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+
+    <div class="range reveal">
+      <h4><svg width="20" height="20" style="color:var(--accent)"><use href="#i-shield"/></svg>Tüm ürün gamımız — sattığımız tüm ürünler sertifikalıdır</h4>
+      <div class="chips">
+        <span class="chip">Kutu Profil</span><span class="chip">NPU-NPI Profil</span><span class="chip">IPE-HEA-HEB Profil</span>
+        <span class="chip">Ø323'e Kadar Sanayi Boruları</span><span class="chip">Galvaniz Boru</span><span class="chip">Çelik Çekme Boru</span>
+        <span class="chip">6 Parmak Dişli Manşonlu Galvaniz Boru</span><span class="chip">Köşebent</span><span class="chip">Lama</span>
+        <span class="chip">Siyah Sac</span><span class="chip">Baklavalı Sac</span><span class="chip">Paslanmaz Sac</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION / MISSION -->
+<section id="vizyon" class="vm">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Değerlerimiz</span>
+      <h2>Kalıcı olmak için <em>çalışıyoruz</em></h2>
+    </div>
+    <div class="vm-grid">
+      <div class="vm-card reveal">
+        <span class="k"><svg><use href="#i-eye"/></svg>Vizyonumuz</span>
+        <blockquote>“Demir-çelik sektöründe güvenilir ve kalıcı olmak.”</blockquote>
+      </div>
+      <div class="vm-card reveal">
+        <span class="k"><svg><use href="#i-target"/></svg>Misyonumuz</span>
+        <ul>
+          <li><b>01</b>Değerli iş ortaklarımıza ihtiyaca uygun hizmet vermek.</li>
+          <li><b>02</b>Kaliteli ve uygun malzemelerin hızlı şekilde sevkiyatını sağlamak.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITY / CTA -->
+<section class="quality">
+  <div class="wrap">
+    <div class="q-box reveal">
+      <div>
+        <h3>Ürünlerimiz hakkında daha fazla bilgi almak ister misiniz?</h3>
+        <p>Projenize özel fiyat ve stok bilgisi için hemen ulaşın.</p>
+      </div>
+      <a href="#iletisim" class="btn">Teklif İste <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="iletisim">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">İletişim</span>
+      <h2>Bizimle <em>iletişime</em> geçin</h2>
+      <p class="lead">İletişim formunu doldurarak ya da aşağıdaki bilgilerden bize ulaşabilirsiniz.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="c-list reveal">
+        <a class="c-item" href="tel:+902623352940"><div class="ic"><svg><use href="#i-phone"/></svg></div><div><small>Telefon</small><b>0 (262) 335 29 40</b></div></a>
+        <a class="c-item" href="https://api.whatsapp.com/send?phone=905550442940" target="_blank" rel="noopener"><div class="ic"><svg><use href="#i-wa"/></svg></div><div><small>WhatsApp</small><b>0 (555) 044 29 40</b></div></a>
+        <a class="c-item" href="mailto:info@keremboru.com.tr"><div class="ic"><svg><use href="#i-mail"/></svg></div><div><small>E-posta</small><b>info@keremboru.com.tr</b></div></a>
+        <div class="c-item"><div class="ic"><svg><use href="#i-fax"/></svg></div><div><small>Faks</small><b>0 (262) 335 29 42</b></div></div>
+        <div class="c-item"><div class="ic"><svg><use href="#i-pin"/></svg></div><div><small>Adres</small><b>Karadenizliler Mah. Ordulu Cad. No:15/2<br>Başiskele / KOCAELİ</b></div></div>
+        <div class="map"><iframe loading="lazy" title="Kerem Boru konum" src="https://www.google.com/maps?q=Karadenizliler+Mah.+Ordulu+Cad.+No:15+Ba%C5%9Fiskele+Kocaeli&output=embed"></iframe></div>
+      </div>
+
+      <form class="c-form reveal" id="cform">
+        <h3>Teklif & Bilgi Formu</h3>
+        <p>Mesajınızı bırakın, en kısa sürede dönüş yapalım.</p>
+        <div class="row">
+          <div class="field"><label for="ad">Ad Soyad</label><input id="ad" required placeholder="Adınız Soyadınız"></div>
+          <div class="field"><label for="firma">Firma</label><input id="firma" placeholder="Firma adı (opsiyonel)"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="tel">Telefon</label><input id="tel" type="tel" placeholder="05xx xxx xx xx"></div>
+          <div class="field"><label for="eposta">E-posta</label><input id="eposta" type="email" required placeholder="ornek@firma.com"></div>
+        </div>
+        <div class="field"><label for="urun">İlgilendiğiniz Ürün</label>
+          <select id="urun"><option>Genel bilgi</option><option>Kutu Profil</option><option>NPU-NPI Profiller</option><option>IPE-HEA-HEB Profiller</option><option>Borular</option><option>Saclar</option><option>Köşebent ve Lamalar</option></select>
+        </div>
+        <div class="field"><label for="mesaj">Mesajınız</label><textarea id="mesaj" required placeholder="Ölçü, miktar ve teslim tarihi gibi detayları yazabilirsiniz…"></textarea></div>
+        <button class="btn btn-primary" type="submit">Mesajı Gönder <svg><use href="#i-arrow"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="#" class="logo"><div class="logo-mark"><span>KB</span></div><div class="logo-text"><b>Kerem Boru</b><small>Demir · Çelik · Boru</small></div></a>
+        <p class="f-about">Kocaeli Başiskele'den yurt içi ve yurt dışı projelere sertifikalı demir-çelik ürünleri tedariği.</p>
+      </div>
+      <div>
+        <h5>Kurumsal</h5>
+        <ul><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#vizyon">Misyon & Vizyon</a></li><li><a href="https://keremboru.com.tr/Kurumsal/Kalite-Belgelerimiz">Kalite Belgelerimiz</a></li><li><a href="https://keremboru.com.tr/kariyer">Kariyer</a></li><li><a href="https://keremboru.com.tr/multimedya/foto-galeri">Foto Galeri</a></li></ul>
+      </div>
+      <div>
+        <h5>Ürünler</h5>
+        <ul><li><a href="#urunler">Kutu Profil</a></li><li><a href="#urunler">NPU-NPI / IPE-HEA-HEB</a></li><li><a href="#urunler">Borular</a></li><li><a href="#urunler">Saclar</a></li><li><a href="#urunler">Köşebent ve Lamalar</a></li></ul>
+      </div>
+      <div>
+        <h5>İletişim</h5>
+        <ul>
+          <li>Karadenizliler Mah. Ordulu Cad. No:15/2 Başiskele / KOCAELİ</li>
+          <li><a href="tel:+902623352940">0 (262) 335 29 40</a></li>
+          <li><a href="mailto:info@keremboru.com.tr">info@keremboru.com.tr</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span id="yr">2026</span> Kerem Boru A.Ş. Tüm hakları saklıdır.</span>
+      <span>Kalite · Güven · Hızlı Sevkiyat</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://api.whatsapp.com/send?phone=905550442940" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+  // Sticky header shadow
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
+
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  burger.addEventListener('click', () => nav.classList.toggle('open'));
+  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 3) * 80 + 'ms';
+    io.observe(el);
+  });
+
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Form -> e-posta istemcisi (sunucu bağlanana kadar)
+  document.getElementById('cform').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value;
+    const body = `Ad Soyad: ${v('ad')}\nFirma: ${v('firma')}\nTelefon: ${v('tel')}\nE-posta: ${v('eposta')}\nÜrün: ${v('urun')}\n\n${v('mesaj')}`;
+    location.href = `mailto:info@keremboru.com.tr?subject=${encodeURIComponent('Web Sitesi Teklif Talebi - ' + v('urun'))}&body=${encodeURIComponent(body)}`;
+  });
+</script>
+</body>
+</html>
