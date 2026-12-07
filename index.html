@@ -221,6 +221,16 @@
   footer .logo-text b{color:#fff}
   footer .logo-mark{background:#243241}
   .f-about{margin-top:18px;max-width:320px}
+  .tb-social{display:inline-flex;gap:14px;padding-left:22px;border-left:1px solid rgba(255,255,255,.14)}
+  .tb-social svg{width:15px;height:15px;color:#b9c3cd;transition:color .2s}
+  .tb-social a:hover svg{color:#fff}
+  .social{display:flex;gap:10px}
+  .social a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);transition:.25s}
+  .social a svg{width:20px;height:20px}
+  .social a:hover{background:var(--accent);color:#fff;transform:translateY(-3px)}
+  .c-social{justify-content:space-between;align-items:center;flex-wrap:wrap}
+  .social-dark{margin-top:22px}
+  .social-dark a{background:rgba(255,255,255,.07);color:#cfd8e0}
   .f-bottom{border-top:1px solid rgba(255,255,255,.08);padding:24px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px}
 
   /* ---------- WhatsApp ---------- */
@@ -296,6 +306,9 @@
       </g>
       <text x="150" y="160" text-anchor="middle" font-family="Manrope,sans-serif" font-size="50" fill="currentColor" textLength="292" lengthAdjust="spacingAndGlyphs"><tspan font-weight="800">KEREM</tspan><tspan font-weight="400"> BORU</tspan></text>
     </symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-fb" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></symbol>
+    <symbol id="i-in" viewBox="0 0 24 24" fill="currentColor"><path d="M6.9 8.8H3.6V20h3.3zM5.2 3.5a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8zM20.4 13.6c0-3-1.6-4.9-4.2-4.9-1.5 0-2.5.8-2.9 1.6V8.8H10V20h3.3v-5.6c0-1.5.3-2.9 2.1-2.9 1.8 0 1.8 1.7 1.8 3V20h3.3z"/></symbol>
   </defs></svg>
 
 <div class="topbar">
@@ -307,6 +320,7 @@
     <div class="right">
       <span style="display:inline-flex;gap:7px;align-items:center"><svg><use href="#i-pin"/></svg>Başiskele / Kocaeli</span>
       <a href="https://api.whatsapp.com/send?phone=905550442940" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp Destek</a>
+      <span class="tb-social"><a href="https://www.instagram.com/keremboruas/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a href="https://www.facebook.com/profile.php?id=100071802052732" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="https://www.linkedin.com/in/u%C4%9Fur-erdo%C4%9Fan-a774b5380/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></span>
     </div>
   </div>
 </div>
@@ -550,6 +564,7 @@
         <a class="c-item" href="mailto:info@keremboru.com.tr"><div class="ic"><svg><use href="#i-mail"/></svg></div><div><small>E-posta</small><b>info@keremboru.com.tr</b></div></a>
         <div class="c-item"><div class="ic"><svg><use href="#i-fax"/></svg></div><div><small>Faks</small><b>0 (262) 335 29 42</b></div></div>
         <div class="c-item"><div class="ic"><svg><use href="#i-pin"/></svg></div><div><small>Adres</small><b>Karadenizliler Mah. Ordulu Cad. No:15/2<br>Başiskele / KOCAELİ</b></div></div>
+        <div class="c-item c-social"><div><small>Sosyal Medya</small><b>Bizi takip edin</b></div><div class="social"><a href="https://www.instagram.com/keremboruas/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a href="https://www.facebook.com/profile.php?id=100071802052732" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="https://www.linkedin.com/in/u%C4%9Fur-erdo%C4%9Fan-a774b5380/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></div></div>
         <div class="map"><iframe loading="lazy" title="Kerem Boru konum" src="https://www.google.com/maps?q=Karadenizliler+Mah.+Ordulu+Cad.+No:15+Ba%C5%9Fiskele+Kocaeli&output=embed"></iframe></div>
       </div>
 
@@ -580,6 +595,7 @@
       <div>
         <a href="#" class="logo logo-foot" aria-label="Kerem Boru"><svg class="brand" role="img"><title>Kerem Boru</title><use href="#logo"/></svg></a>
         <p class="f-about">Kocaeli Başiskele'den yurt içi ve yurt dışı projelere sertifikalı demir-çelik ürünleri tedariği.</p>
+        <div class="social social-dark"><a href="https://www.instagram.com/keremboruas/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a><a href="https://www.facebook.com/profile.php?id=100071802052732" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a><a href="https://www.linkedin.com/in/u%C4%9Fur-erdo%C4%9Fan-a774b5380/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a></div>
       </div>
       <div>
         <h5>Kurumsal</h5>
