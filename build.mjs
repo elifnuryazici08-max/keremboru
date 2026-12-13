@@ -18,6 +18,7 @@ const P = {
   pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
   fax: '<path d="M6 9V2h12v7M6 18H2V9h20v9h-4"/><path d="M6 14h12v8H6z"/>',
   right: '<path d="M4 12h16M14 6l6 6-6 6"/>', next: '<path d="m9 4 8 8-8 8"/>', prev: '<path d="m15 4-8 8 8 8"/>',
+  down: '<path d="m5 9 7 7 7-7"/>',
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
   target: '<circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="5"/><path d="m11 13 8-8M17 3v4h4"/>',
   hand: '<path d="m4 12 5 5L20 6"/><path d="M21 12a9 9 0 1 1-5-8"/>',
@@ -36,15 +37,16 @@ const WA = 'https://api.whatsapp.com/send?phone=905550442940', ext = 'target="_b
 const social = `<div class="social"><a href="https://www.facebook.com/profile.php?id=100071802052732" ${ext} aria-label="Facebook">${ic('fb')}</a><a href="https://www.instagram.com/keremboruas/" ${ext} aria-label="Instagram">${ic('ig')}</a><a href="https://www.linkedin.com/in/u%C4%9Fur-erdo%C4%9Fan-a774b5380/" ${ext} aria-label="LinkedIn">${ic('in')}</a></div>`;
 
 const nav = [
-  ['index', 'ANASAYFA'],
-  ['hakkimizda', 'KURUMSAL', [['hakkimizda', 'Hakkımızda'], ['misyon-vizyon', 'Misyon & Vizyon']]],
-  ['urunlerimiz', 'ÜRÜNLERİMİZ', G.map(g => [g.f, g.ad])],
-  ['foto-galeri', 'FOTO GALERİ'], ['kariyer', 'KARİYER'], ['iletisim', 'İLETİŞİM'],
+  ['index', 'Anasayfa'],
+  ['hakkimizda', 'Kurumsal', [['hakkimizda', 'Hakkımızda'], ['misyon-vizyon', 'Misyon & Vizyon']]],
+  ['urunlerimiz', 'Ürünlerimiz', G.map(g => [g.f, g.ad, g.img])],
+  ['foto-galeri', 'Foto Galeri'], ['kariyer', 'Kariyer'], ['iletisim', 'İletişim'],
 ];
 const esc = s => s.replace(/&(?!\w+;)/g, '&amp;');
 const menu = cur => nav.map(([f, t, s]) => {
   const on = f === cur || s?.some(x => x[0] === cur);
-  return `<li${on ? ' class="on"' : ''}><a href="${f}.html">${t}</a>${s ? `<ul class="sub">${s.map(x => `<li><a href="${x[0]}.html">${esc(x[1])}</a></li>`).join('')}</ul>` : ''}</li>`;
+  const cur1 = x => x === cur ? ' aria-current="page"' : '';
+  return `<li${on ? ' class="on"' : ''}><a href="${f}.html"${cur1(f)}>${t}${s ? ic('down') : ''}</a>${s ? `<div class="sub${s[0][2] ? ' wide' : ''}"><ul>${s.map(x => `<li><a href="${x[0]}.html"${cur1(x[0])}>${x[2] ? `<img src="img/${x[2]}" alt="" width="58" height="58">` : ''}${esc(x[1])}</a></li>`).join('')}</ul></div>` : ''}</li>`;
 }).join('');
 
 const cta = `<section class="cta"><div class="wrap"><h2>Ürünlerimiz hakkında daha fazla bilgi almak için bize ulaşın</h2><a class="btn" href="iletisim.html">İletişim Bilgilerimiz ${ic('right')}</a></div></section>`;
@@ -61,23 +63,23 @@ function page(file, title, desc, body, banner = true) {
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Roboto+Slab:wght@700&family=Rubik:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Rubik:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=${V}">
 </head>
 <body>
 <div class="top"><div class="wrap">
   <a class="logo-box" href="index.html"><img src="img/logo.jpg" width="270" height="160" alt="Kerem Boru ana sayfa"></a>
   <div class="info">
-    <a href="tel:+902623352940"><span>${ic('phone')} Telefon</span><b>0 (262) 335 29 40</b></a>
-    <a class="mail" href="mailto:info@keremboru.com.tr"><span>${ic('mail')} Email</span><b>info@keremboru.com.tr</b></a>
-    <a href="${WA}" ${ext}><span>${ic('wa')} WhatsApp</span><b>0 (555) 044 29 40</b></a>
+    <a href="tel:+902623352940" aria-label="Telefon: 0 (262) 335 29 40">${ic('phone')}<b>0 (262) 335 29 40</b></a>
+    <a class="mail" href="mailto:info@keremboru.com.tr">${ic('mail')}<b>info@keremboru.com.tr</b></a>
+    <a href="${WA}" ${ext}>${ic('wa')}<b>0 (555) 044 29 40</b></a>
   </div>
   ${social}
 </div></div>
 <nav class="bar" aria-label="Ana menü"><div class="wrap">
   <a class="logo-small" href="index.html"><img src="img/logo-small.png" width="165" height="50" alt="Kerem Boru"></a>
   <button class="burger" aria-label="Menü" aria-expanded="false">${ic('menu')}</button>
-  <ul class="menu">${menu(file)}</ul>
+  <ul class="menu">${menu(file)}<li class="quote"><a href="${WA}&text=${encodeURIComponent('Merhaba, fiyat teklifi almak istiyorum.')}" ${ext}>Teklif Al</a></li></ul>
 </div></nav>
 <main>
 ${banner ? `<div class="banner"><img src="img/sayfa-baslik.jpg" alt=""><h1>${esc(banner === true ? title.split(' | ')[0] : banner)}</h1></div>` : ''}

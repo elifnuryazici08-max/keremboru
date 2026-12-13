@@ -1,7 +1,7 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // Kaydırınca küçük logo
-const stick = () => document.body.classList.toggle('stuck', scrollY > 92);
+const stick = () => document.body.classList.toggle('stuck', scrollY > 50);
 addEventListener('scroll', stick, { passive: true }); stick();
 
 // Telefon menüsü
