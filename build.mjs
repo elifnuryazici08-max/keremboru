@@ -104,7 +104,7 @@ ${body}
 }
 
 const cards = `<div class="grid">${G.map(g => `<a class="card" href="${g.f}.html"><span class="pic"><img src="img/${g.img}" width="500" height="500" alt="${g.ad}"></span><span class="cap"><span><h3>${g.ad}</h3><small>${g.k}</small></span>${ic('right')}</span></a>`).join('')}</div>`;
-const p1 = 'Kerem Boru A.Ş. sektöre yeni bir soluk kazandırmak adına Kocaeli Başiskele bölgesinde faaliyete başlamıştır. Yurtiçi ve yurtdışı bazlı projelere istenilen miktar ve zamanda ürün tedarik etmekte ve bu doğrultuda varlığını sürdürmeyi amaçlamaktadır.';
+const p1 = 'Kerem Boru A.Ş., 2019 yılından bu yana Kocaeli Başiskele’de, yurt içi ve yurt dışı projelere istenilen miktarda ve zamanında ürün tedarik etmekte ve bu doğrultuda varlığını sürdürmektedir.';
 const p2 = 'Bünyemiz dahilinde Kutu profil, NPU-NPI profil, IPE-HEA-HEB profil, Ø323’e kadar Sanayi Boruları, Galvaniz Boru, Çelik Çekme Boru, 6 parmak Dişli Manşonlu Galvaniz Boru, Köşebent, Lama, Siyah Sac, Baklavalı Sac ve Paslanmaz Sac satışı yapılmaktadır. Satışını yapmakta olduğumuz ürünlerimizin tümü sertifikalıdır.';
 const feats = `<ul class="feats"><li><img src="img/time.svg" alt="">Zamanında Teslimat</li><li><img src="img/technology.svg" alt="">Akıllı Teknoloji</li><li><img src="img/cogwheel.svg" alt="">Erişilebilir ve Uygun Fiyatlı</li></ul>`;
 const panels = c => `<div class="panels${c}"><div class="panel"><h3>${ic('target')}VİZYONUMUZ</h3><p>Demir-çelik sektöründe güvenilir ve kalıcı olmak</p></div><div class="panel"><h3>${ic('hand')}MİSYONUMUZ</h3><ul><li>Değerli iş ortaklarımıza ihtiyaca uygun hizmet vermek</li><li>Kaliteli ve uygun malzemelerin hızlı şekilde sevkiyatını sağlamak</li></ul></div></div>`;
