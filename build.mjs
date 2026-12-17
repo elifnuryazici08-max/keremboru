@@ -112,7 +112,7 @@ const S = ' | Kerem Boru';
 
 page('index', 'Kerem Boru | Boru, Profil, Sac, Köşebent – Kocaeli', 'Kerem Boru A.Ş. Kocaeli Başiskele: kutu profil, NPU-NPI, IPE-HEA-HEB profiller, borular, saclar, köşebent ve lamalar. Tüm ürünler sertifikalıdır.', `
 <section class="slider" aria-label="Tanıtım">
-  <div class="slide tint on"><img src="img/slider-2.jpg" alt=""><div class="wrap"><h1>Kerem Boru</h1><p>Sektöre yeni bir soluk kazandırmak adına Kocaeli Başiskele bölgesinde faaliyete başlamıştır.</p><div class="btns"><a class="btn light" href="urunlerimiz.html">Ürünlerimiz</a><a class="btn line" href="iletisim.html">İletişim Bilgilerimiz</a></div></div></div>
+  <div class="slide tint on"><img src="img/slider-2.jpg" alt=""><div class="wrap"><h1>Projenize güç veren çelik</h1><p>2019’dan bu yana yurt içi ve yurt dışı projelere, istenilen miktarda ve zamanında ürün tedariği.</p><div class="btns"><a class="btn light" href="urunlerimiz.html">Ürünlerimiz</a><a class="btn line" href="iletisim.html">İletişim Bilgilerimiz</a></div></div></div>
   <div class="slide tint"><img src="img/slider-3.jpg" alt=""><div class="wrap"><h2>Boru, profil, sac, köşebent ve lama</h2><p>Satışını yapmakta olduğumuz ürünlerimizin tümü sertifikalıdır.</p><div class="btns"><a class="btn light" href="urunlerimiz.html">Ürünlerimiz</a><a class="btn line" href="hakkimizda.html">Hakkımızda</a></div></div></div>
   <div class="slide brand"><img src="img/slider-1.jpg" alt="Kerem Boru"><div class="wrap"><div class="btns"><a class="btn" href="hakkimizda.html">Hakkımızda</a></div></div></div>
   <button class="arrow prev" aria-label="Önceki">${ic('prev')}</button><button class="arrow next" aria-label="Sonraki">${ic('next')}</button>
